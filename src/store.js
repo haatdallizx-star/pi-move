@@ -22,7 +22,7 @@ export function session(root, name) {
     let file
     try { file = await open(lock, 'wx', 0o600) }
     catch (e) {
-      if (e.code === 'EEXIST') throw new MoveError('会话正在写入。异常退出请参看 README 的锁恢复步骤')
+      if (e.code === 'EEXIST') throw new MoveError('会话正在写入。异常退出请参看 docs/reference.md 的锁恢复步骤')
       throw e
     }
     const temp = join(dir, randomUUID() + '.tmp')

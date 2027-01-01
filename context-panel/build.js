@@ -7,12 +7,12 @@ writeFileSync(new URL('context-panel.html',import.meta.url),`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pi Move · 上下文面板</title>
 <style>
-body{margin:0;background:#f3f6f3;color:#205148;font:14px system-ui,sans-serif}
-main{max-width:730px;margin:5vh auto;padding:0 12px}
-nav{display:flex;align-items:center;gap:12px;margin:0 4px 18px}
-strong{font-size:17px;margin-right:auto}span,footer{font-size:12px;color:#577069}
-button{border:1px solid #cbdcd4;border-radius:9px;padding:8px 12px;background:white;color:inherit;cursor:pointer}
-footer{text-align:center;padding:16px}p{color:#963725}p:empty{display:none}
+body{margin:0;background:#f8f7f5;color:#26282d;font:14px system-ui,"PingFang SC",sans-serif}
+main{max-width:720px;margin:5vh auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:16px;margin:0 4px 22px;color:#6c6e73}
+strong{font-weight:500;margin-right:auto}span,footer{font-size:13px;color:#6c6e73}
+button{border:0;background:none;padding:0;min-height:44px;font:inherit;color:#26282d;cursor:pointer}
+footer{padding:16px 4px}p{color:#963725}p:empty{display:none}
 </style>
 <main><nav><strong>π　Pi Move</strong><span id="status">演示数据</span>
 <button id="reset" hidden>恢复示例</button><button id="open">导入 JSON</button>
