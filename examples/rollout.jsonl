@@ -1,0 +1,7 @@
+{"type":"session_meta","payload":{"id":"example"}}
+{"type":"event_msg","payload":{"type":"user_message","message":"球衣背面写 17 吧。"}}
+{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"球衣背面写 17 吧。"}]}}
+{"type":"event_msg","payload":{"type":"agent_message","message":"我先画个草图。","phase":"commentary"}}
+{"type":"event_msg","payload":{"type":"agent_message","message":"先留 17 号。","phase":"final_answer"}}
+{"type":"event_msg","payload":{"type":"user_message","message":"队友选了 17，帮我换成 21。"}}
+{"type":"event_msg","payload":{"type":"agent_message","message":"改成 21 了，等你定颜色。","phase":"final_answer"}}

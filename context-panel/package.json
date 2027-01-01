@@ -1,0 +1,1 @@
+{"name":"pi-move-context-panel","version":"0.1.0","type":"module","private":true,"license":"MIT","scripts":{"test":"node --test test.js","build":"node build.js"}}

@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role":"user","content":"明信片画灯塔好吗？我想寄给三年后的自己。"},
+    {"role":"assistant","content":"可以。我来写背面那句话，等你定画面。"},
+    {"role":"user","content":"想了想，换成海边的旧邮筒吧。灯塔已经拆掉了，邮筒还在。"},
+    {"role":"assistant","content":"记下了，画旧邮筒。我欠你的背面那句会留短一点。"},
+    {"role":"user","content":"那就把右下角留给邮票。"},
+    {"role":"assistant","content":"好，右下角留白。"}
+  ]
+}

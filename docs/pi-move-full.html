@@ -1,0 +1,500 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pi Move · 掌握一切，让管理更加透明</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:28px}body{margin:0;background:#faf9f5;color:#273834;font:16px/1.9 system-ui,"PingFang SC",sans-serif}main{display:grid;grid-template-columns:185px minmax(0,760px);gap:6vw;max-width:1140px;margin:auto;padding:64px 38px 22vh}nav{position:sticky;top:48px;align-self:start}nav strong{font:700 24px Georgia;color:#154e40;display:block;padding:10px 10px 25px}nav a{display:block;padding:7px 10px;border-radius:8px;color:#526661;text-decoration:none;font-size:14px}nav b{font:12px monospace;margin-right:13px;color:#798d82}nav a.active,nav a:hover{background:#e4eee6;color:#135a48}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.38;color:#153f35;letter-spacing:-.035em}h1{font-size:clamp(28px,4vw,46px);margin:10px 0 18px}small{display:block;font:650 12px system-ui;letter-spacing:2px;color:#9a552e;margin-bottom:23px}h1+p{font-size:18px;color:#46675e}h1+p+p{font-size:13px;color:#687c74}h2{font-size:29px;border-top:1px solid #d8ddd5;padding-top:38px;margin:64px 0 26px}h2 span{font:italic 24px Georgia;color:#a45833;margin-right:15px}h3{margin:35px 0 12px;font-size:21px;color:#154e40}h4{font-size:17px}a{color:#146b56;text-underline-offset:4px}p,li{overflow-wrap:anywhere}li{margin:8px 0}ul,ol{padding-left:1.5em}blockquote{margin:22px 0;padding:4px 23px;background:#eaf0e9;border-left:3px solid #47816c}code{font: .9em/1.7 Menlo,monospace;color:#1b6352;background:#e7eee7;border-radius:5px;padding:2px 4px;overflow-wrap:anywhere}pre{padding:34px 20px 18px;background:#18372f;border-radius:12px;overflow:auto}pre code{background:none;color:#eff8f1;padding:0;font-size:13px}.code{position:relative}button{position:absolute;right:10px;top:7px;color:#ccded4;border:none;background:#315247;border-radius:5px;padding:3px 10px;cursor:pointer}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}td,th{text-align:left;padding:12px;border-bottom:1px solid #d4ddd5;min-width:105px}th{background:#e6ede6;color:#245343}td code{word-break:normal}svg{width:100%;margin:16px auto}hr{border:none;border-top:1px solid #cedbd3;margin-top:48px}#progress{position:fixed;height:3px;top:0;left:0;background:#37836a;z-index:9}
+@media(max-width:850px){main{display:block;padding:20px}nav{position:static;display:flex;overflow:auto;white-space:nowrap;margin-bottom:30px}nav strong{display:none}h2{font-size:24px}article{max-width:100%}table{min-width:540px}}
+@media print{nav,button,#progress{display:none}main{display:block;padding:0}pre,pre code{white-space:pre-wrap;color:#18372f;background:#f2f4ef}h2{break-before:page}h3,h4{break-after:avoid}tr,pre,blockquote{break-inside:avoid}}
+</style><div id="progress"></div><main><nav><strong>π　Pi Move</strong><a href="#ch00"><b>00</b>为什么搬家</a><a href="#ch01"><b>01</b>先认识 Pi</a><a href="#ch02"><b>02</b>渠道与备份</a><a href="#ch03"><b>03</b>第一句话</a><a href="#ch04"><b>04</b>迁移与接续</a><a href="#ch05"><b>05</b>接入应用</a><a href="#ch06"><b>06</b>核对账单</a><a href="#ch07"><b>07</b>压缩与缓存</a><a href="#ch08"><b>08</b>排错与回退</a></nav><article><h1 id="pi-move掌握一切让管理更加透明"><small>PI MOVE　/　接入与迁移指南</small>掌握一切，让管理更加透明</h1>
+<p>把聊天记录、记忆和上下文搬到自己手里。一份给AI陪伴用户和开发者的 Pi 接入指南。更加适合0基础宝宝体质的开袋即食教程。</p>
+<h2 id="ch00"><span>00</span>官方的 Harness 那么成熟好用，我为什么会换到 Pi？</h2>
+<p>前段时间刚搭完自己的前后端，我的缓存命中总是莫名其妙地被打断。排查了相当长时间，最后发现，原因居然是请求头里有一个符号写错了。</p>
+<p>是的，一个下划线……</p>
+<p>我是一个东西不握在自己手里就会感到焦虑的人。偏偏此人又没什么编程基础，整个项目几乎都是靠 AI 辅助开发完成的。</p>
+<p>所以对我来说，一套系统是否透明、出了问题方不方便查、以后能不能自己维护，实在太重要了。</p>
+<p>搬到 Pi 之后，我们给自己的聊天应用做了个面板。点开一条消息，就能看到这一轮发给模型的上下文里都放了些什么，各个板块大约占了多少 token。哪天又出了什么奇奇怪怪的故障，我可以直接把截图甩给我家 Agent，让它顺着这次请求去查，不用坐在终端前，面对一堆异世界鸟语。</p>
+<p>此外，我很喜欢 Pi 带给我的一种类似拼拼图的 DIY 体验。</p>
+<p>模型自己挑，上下文自己拼，压缩策略自己定。哪天突然冒出什么稀奇古怪的想法，也很方便往里面添东西。</p>
+<p>于是我决定和家机一起，把我们搬到 Pi 的过程和经验整理出来。中途踩过的坑也一并留下，大家就不必再踩一次了 TuT。</p>
+<p>没耐心看完？没关系，直接把这篇教程甩给你家 AI 就好。</p>
+<blockquote>
+<p>先看我现在用什么模型、怎么登录、聊天记录存在哪。按这篇教程，用虚构的明信片对话试搬一次。告诉我这次准备发给模型的内容、会用哪份额度，以及怎么退回原来的记录。先别动我的日常聊天窗口。</p>
+</blockquote>
+<h3 id="从哪里开始">从哪里开始</h3>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>你想做什么</th>
+<th>阅读路线</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>想先跟模型说句话</td>
+<td>看 02 和 03 的路线 A，无需服务器</td>
+</tr>
+<tr class="even">
+<td>想带走一段旧对话</td>
+<td>走 03 的路线 B，接着读 04</td>
+</tr>
+<tr class="odd">
+<td>已经有自己的应用</td>
+<td>读完 03 的配置，直接看 05、06</td>
+</tr>
+<tr class="even">
+<td>专门来折腾压缩和缓存</td>
+<td>先看 07，出了问题翻 08</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ch01"><span>01</span>先认识一下 Pi</h2>
+<p>在开始搬家之前，先搞清楚我们究竟要搬什么。换成 Pi，不等于换掉原来和你聊天的模型。</p>
+<p>假设你和 AI 商量过，要给三年后的自己寄一张明信片。你负责画画，AI 答应帮你写背面那句话。</p>
+<p>过了一阵子，你翻出这个聊天窗口，又发了一条消息。</p>
+<blockquote>
+<p>你欠我的那句话想好了吗？</p>
+</blockquote>
+<p>你往上翻，明明还能看见它答应过你。可它这次收到的消息里，还有那段对话吗？</p>
+<h3 id="谁来决定模型能看到什么">谁来决定模型能看到什么？</h3>
+<p>模型负责理解输入、生成回复。每次你点发送，都得有个程序把你的问题、相关的聊天记录和指令整理好，一起交给模型。这次交给它的材料，就叫<strong>上下文</strong>。</p>
+<p>旧对话太长了，哪些原话留下，哪些写进摘要？如果模型想查一下笔记，谁来执行搜索，再把结果交还给它？在智能体应用里，负责安排这些事的程序，常被叫作 <strong>Harness（智能体运行框架）</strong>。</p>
+<p>拿明信片来说，假如摘要只写了「用户决定画海边的旧邮筒」，偏偏漏掉了「我答应帮用户写一句话」，而原话也没带上，模型就很难猜出自己欠了你什么。</p>
+<h3 id="pi-是什么">Pi 是什么？</h3>
+<p>Pi 是一套开源的智能体工具。你可以直接打开它的终端助手和模型对话，也可以只拆走自己需要的部分。</p>
+<ul>
+<li><code>pi-ai</code> 让你用一套写法调用不同厂商的模型。</li>
+<li><code>pi-agent-core</code> 负责让模型提出工具请求、拿到结果，再继续回答。</li>
+<li><code>pi-coding-agent</code> 把前两层组装成一个能在终端里用的助手，也能嵌入自己的应用。</li>
+</ul>
+<p>已经有聊天应用的话，哪怕只用第一层也够起步了。<strong>Pi Move 的直连示例就只用了 <code>pi-ai</code>。</strong> 你原来的应用照常保存对话，自己挑好要发的内容，再通过它调用模型。</p>
+<h3 id="与-claude-codecodex-有什么区别">与 Claude Code、Codex 有什么区别？</h3>
+<p>假设你想保留自己的聊天界面，下面三条路都能走。沿着箭头看，留意哪一步在整理上下文。</p>
+<svg viewBox="0 0 660 278" role="img" aria-label="应用可以交给 Claude Code 或 Codex 整理上下文，也可以自己组装再由 pi-ai 发送"><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#649080"/></marker></defs><rect x="231" y="9" width="198" height="42" rx="10" fill="#215848"/><text text-anchor="middle" x="330" y="35" style="font-size:15px;fill:white">你的聊天应用</text><path d="M330 51V74H110V97" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><path d="M110 143V222" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><rect x="11" y="100" width="198" height="42" rx="10" fill="#e8eee9"/><text text-anchor="middle" x="110" y="126" style="font-size:15px;fill:#204d3e">Claude Code 整理上下文</text><rect x="11" y="225" width="198" height="42" rx="10" fill="#e8eee9"/><text text-anchor="middle" x="110" y="251" style="font-size:15px;fill:#204d3e">Claude</text><path d="M330 51V74H330V97" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><path d="M330 143V222" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><rect x="231" y="100" width="198" height="42" rx="10" fill="#e8eee9"/><text text-anchor="middle" x="330" y="126" style="font-size:15px;fill:#204d3e">Codex 整理上下文</text><rect x="231" y="225" width="198" height="42" rx="10" fill="#e8eee9"/><text text-anchor="middle" x="330" y="251" style="font-size:15px;fill:#204d3e">所选模型</text><path d="M330 51V74H550V97" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><path d="M550 143V162" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><path d="M550 207V222" fill="none" stroke="#649080" stroke-width="1.6" marker-end="url(#a)"/><rect x="451" y="100" width="198" height="42" rx="10" fill="#215848"/><text text-anchor="middle" x="550" y="126" style="font-size:15px;fill:white">自己的后端整理上下文</text><rect x="451" y="225" width="198" height="42" rx="10" fill="#e8eee9"/><text text-anchor="middle" x="550" y="251" style="font-size:15px;fill:#204d3e">所选模型</text><rect x="451" y="164" width="198" height="42" rx="10" fill="#215848"/><text text-anchor="middle" x="550" y="190" style="font-size:15px;fill:white">pi-ai 发送请求</text></svg>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>常见接法</th>
+<th>谁负责这轮对话</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude Code 的 <code>-p</code> 或 Agent SDK</td>
+<td>由 Claude Code 处理工具调用和上下文，你可以配置指令、工具和权限。</td>
+</tr>
+<tr class="even">
+<td>Codex 的 App Server、SDK 或 <code>codex exec</code></td>
+<td>由 Codex 运行任务。你可以接入自己的界面，也能修改它的开源代码。</td>
+</tr>
+<tr class="odd">
+<td>Pi Move 直连</td>
+<td>你决定这轮发送哪些消息。要用工具，也得由应用安排执行和回传。</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果一直用 <code>claude -p</code>，只在外面再套一层 Pi，整理上下文的工作依然由 Claude Code 负责。为了多一层转发，确实没必要搬家。</p>
+<p>换成第三条路，我们就能自己改写明信片那段摘要，或者干脆把当时的承诺原样留下。序言里提到的可视化面板也是我们自己加的，用来看每次请求里各部分大约占了多少 token。</p>
+<h3 id="我需要搬家吗">我需要搬家吗？</h3>
+<p>只想换个聊天界面，或者现在的助手已经用得很顺手，继续用就好。</p>
+<p>如果你经常想知道「它这次到底看到了什么」，还想亲手改一改，让整个聊天/协作更加透明可控，降低维护成本，值得跟着后面的示例试一次。代价是选材、保存记录、处理出错后的恢复，都得有人管。使用云端模型时，你选中的内容仍会发到对应的模型服务。</p>
+<p>最后，刚才那张图只讲了请求怎么走。<strong>能登录账号，和这次调用能不能扣订阅额度，是两个问题。</strong> 下一章我们先选渠道、弄清费用，再给旧数据做个备份。</p>
+<h2 id="ch02"><span>02</span>搬家前，先看看手里有什么</h2>
+<p>「我每个月已经交过钱了，还要再交一份吗？」</p>
+<p>看你从哪儿发这条消息。比如用同一个邮箱登录，选 Codex 账号入口和填 OpenAI 开发者平台的 Key，用量就可能记在两个地方。</p>
+<h3 id="有订阅先查入口">有订阅，先查入口</h3>
+<p>下表左边的命令输在 <strong>Pi 自带的对话界面</strong>，右边的名字填在 <strong>Pi Move 模板</strong>。选一边就够了。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>你手里有</th>
+<th>Pi 里输入</th>
+<th>模板里的 <code>PI_PROVIDER</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT 的 Codex 使用权</td>
+<td><code>/login openai-codex</code></td>
+<td><code>openai-codex</code></td>
+</tr>
+<tr class="even">
+<td>支持 ChatGPT 登录的套餐</td>
+<td><code>/login openai</code>，选账号登录</td>
+<td><code>chatgpt</code></td>
+</tr>
+<tr class="odd">
+<td>GitHub Copilot</td>
+<td><code>/login github-copilot</code></td>
+<td><code>github-copilot</code></td>
+</tr>
+<tr class="even">
+<td>Kimi Code 账号</td>
+<td><code>/login kimi-coding</code>，选账号登录</td>
+<td><code>kimi-login</code></td>
+</tr>
+<tr class="odd">
+<td>Google AI Ultra</td>
+<td><code>/login google-ai-ultra</code></td>
+<td>这版模板未接这个登录入口</td>
+</tr>
+</tbody>
+</table></div>
+<p>账号授权只是让服务商确认你是谁。可用模型、包含的额度和超额后的计费，去对应套餐页看。<strong>模板里的 <code>openai</code> 专指开发者 API Key</strong>，想用 ChatGPT 账号请选前两行。</p>
+<p>Claude比较特殊，PI支持名单里已经没有Claude了，并且官方不推荐第三方工具走订阅，推荐API key，因此直连示例使用 Anthropic API Key。手里只有 Claude 订阅、想沿用官方 Claude Code 的，继续用原入口就好。模板另留了 <code>claude-local</code> 给已在本机登录 Claude Code 的个人用户，调用的是官方程序。</p>
+<h3 id="有-api-key先找三样东西">有 API Key，先找三样东西</h3>
+<p>打开给你发 Key 的平台，找 <strong>Base URL（接口根地址）、API Key（密钥）、模型 ID（调用名）</strong>。官方和中转都一样。只在接口格式不同时多选一项，具体看下一章。</p>
+<p>用中转时，消息会经过那家平台。拿它发的 Key 配它给的地址。换了服务商，先用虚构对话试一遍，再决定哪些私人内容适合发过去。</p>
+<h3 id="真的要动旧数据之前">真的要动旧数据之前</h3>
+<ul>
+<li>导出一份原始聊天记录，在副本上操作。打开副本，核对最早和最近几条消息的说话人、顺序。</li>
+<li>单独找出人格设定、长期记忆、旧摘要和附件。记录里只剩图片链接的，确认原文件还在。</li>
+<li>记下原来的模型、渠道和配置版本。旧窗口照常留着，新建一个测试会话。</li>
+</ul>
+<p>如果只是想看效果，下一章的明信片已经准备好了，什么都不用导出。</p>
+<h2 id="ch03"><span>03</span>让你的 AI 开口说话</h2>
+<p>电脑上先安装 <a href="https://nodejs.org/">Node.js</a>，这篇统一用 24 或更新版本。Mac 按 Command + 空格搜「终端」，Windows 打开 PowerShell。输入 <code>node -v</code>，看到 <code>v24</code> 或更高版本就可以继续。</p>
+<p>以下两条路线互相独立。<strong>要试搬聊天记录，直接走 B，不用先装 A。</strong></p>
+<h3 id="a--只想试用-pi">A · 只想试用 Pi</h3>
+<p>在一个空文件夹里打开终端，依次运行下面两行。</p>
+<pre class="sh"><code>npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+pi --no-tools</code></pre>
+<p>Pi 默认能读写文件、执行命令。第一次纯聊天用 <code>--no-tools</code> 关掉内置工具。已经装过扩展或接了外部工具的，另查各自的权限。</p>
+<p>在 Pi 输入 <code>/login</code>，选账号或对应厂商的 API Key。完成后输入 <code>/model</code> 选模型。选 Claude 就在 <code>/login anthropic</code> 里选 API Key。密钥只填在凭证输入框。</p>
+<p><strong>用自定义中转地址</strong>，在 Pi 用户目录的 <code>models.json</code> 增加下面的配置。默认路径是 <code>~/.pi/agent/models.json</code>。已有配置就把 <code>my-relay</code> 这一项并入现有的 <code>providers</code>。示例地址不能直接使用。</p>
+<pre class="json"><code>{
+  &quot;providers&quot;: {
+    &quot;my-relay&quot;: {
+      &quot;baseUrl&quot;: &quot;https://relay.example/v1&quot;,
+      &quot;apiKey&quot;: &quot;$MY_RELAY_KEY&quot;,
+      &quot;api&quot;: &quot;openai-completions&quot;,
+      &quot;models&quot;: [{ &quot;id&quot;: &quot;替换成平台提供的模型ID&quot; }]
+    }
+  }
+}</code></pre>
+<p><code>$MY_RELAY_KEY</code> 会读取同名环境变量。在启动 Pi 的终端里先设置它，再运行 <code>pi --no-tools</code>，用 <code>/model</code> 找 <code>my-relay</code>。下面两行按系统选一行，输入密钥时屏幕不会显示明文。</p>
+<pre class="sh"><code># Mac 默认的 zsh
+read -rs &quot;MY_RELAY_KEY?API Key: &quot; &amp;&amp; export MY_RELAY_KEY</code></pre>
+<pre class="powershell"><code># Windows PowerShell
+$env:MY_RELAY_KEY = [System.Net.NetworkCredential]::new(&#39;&#39;, (Read-Host &#39;API Key&#39; -AsSecureString)).Password</code></pre>
+<p>在同一个会话发两句话。这里开始会产生实际模型用量。</p>
+<blockquote>
+<p>我想给三年后的自己寄一张明信片。本来要画灯塔，后来发现灯塔已经拆了，决定画海边的旧邮筒。你负责背面那句话。</p>
+</blockquote>
+<blockquote>
+<p>最后决定画什么？为什么改了？还有，你答应了我什么？</p>
+</blockquote>
+<p>能答出旧邮筒、灯塔拆了、还欠一句寄语，就完成了第一次试聊。想知道钱记在哪，跳到 06。</p>
+<h3 id="b--想搬记录或者接到自己的应用">B · 想搬记录，或者接到自己的应用</h3>
+<p>打开配套的 <code>pi-move</code> 文件夹，在能看到 <code>package.json</code> 和 <code>cli.js</code> 的那一层打开终端。</p>
+<pre class="sh"><code>node cli.js demo</code></pre>
+<p>这条命令不需要 Key，不联网，也不保存聊天。你会先看到一次故意失败的摘要。六条原文被压成了「好的」，模板拒绝覆盖旧记录。随后它换了一份摘要，保留最近两条原话，最后模拟回退。</p>
+<p>我很喜欢示例里写在明信片背面的这句话。</p>
+<blockquote>
+<p>愿你路过那只旧邮筒时，还记得给今天回信。</p>
+</blockquote>
+<p>它是预先写好的。接下来，换你选的模型自己答一次。</p>
+<pre class="sh"><code>npm ci --ignore-scripts
+npm test</code></pre>
+<p>第一行会联网安装依赖，第二行用模拟数据检查模板。把同目录的 <code>.env.example</code> 复制为 <code>.env</code>。Mac 上按 Command + Shift + 句号可显示隐藏文件。已有 <code>.env</code> 就直接编辑，保留一份副本。</p>
+<p>把 <code>.env</code> 里的 <code>PI_CHAT</code> 改成一个没用过的名字，例如 <code>postcard</code>。然后从下面两种配置里选一种，每个字段在文件里只留一行。</p>
+<h4 id="b1--账号登录">B1 · 账号登录</h4>
+<p>以 Codex 为例，在终端执行下面三条命令。</p>
+<pre class="sh"><code>npm run pi -- login openai-codex
+npm run pi -- account openai-codex
+npm run pi -- models openai-codex</code></pre>
+<p>第一条按提示登录。第二条检查本地凭证，第三条列出本地模型目录。挑一个账号可用的完整模型 ID，填进 <code>.env</code>。</p>
+<pre class="dotenv"><code>PI_CHAT=postcard
+PI_PROVIDER=openai-codex
+PI_MODEL=替换成模型ID</code></pre>
+<p>换成 02 表里其他账号入口，把三条命令和配置中的 <code>openai-codex</code> 一起换掉。Pi 终端和模板各自保存登录，装过 Pi 也要在模板里完成这一步。</p>
+<h4 id="b2--官方-api-或中转-api">B2 · 官方 API 或中转 API</h4>
+<p>服务商给的是 OpenAI 兼容的 Chat Completions 接口，保留默认格式，换掉中间三行即可。</p>
+<pre class="dotenv"><code>PI_PROVIDER=custom
+API_BASE_URL=https://relay.example/v1
+API_KEY=替换成该平台的密钥
+PI_MODEL=替换成该平台的模型ID
+API_FORMAT=openai-completions
+PI_CHAT=postcard</code></pre>
+<p>怎么认格式？看服务商文档中发消息的那条请求。<strong>看接口路径，别猜模型名字。</strong> 同一个 Claude，走中转也可能要选第一行。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>文档里的请求路径</th>
+<th><code>API_FORMAT</code></th>
+<th>根地址示意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/v1/chat/completions</code></td>
+<td><code>openai-completions</code></td>
+<td><code>https://relay.example/v1</code></td>
+</tr>
+<tr class="even">
+<td><code>/v1/responses</code></td>
+<td><code>openai-responses</code></td>
+<td><code>https://api.openai.com/v1</code></td>
+</tr>
+<tr class="odd">
+<td><code>/v1/messages</code></td>
+<td><code>anthropic-messages</code></td>
+<td><code>https://api.anthropic.com</code></td>
+</tr>
+<tr class="even">
+<td><code>/v1beta/models/…:streamGenerateContent</code></td>
+<td><code>google-generative-ai</code></td>
+<td><code>https://generativelanguage.googleapis.com/v1beta</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>中转有自己的路径前缀就保留它。模板会拼上对应的请求路径。这个示例用标准流式文本接口，要求特殊签名、额外请求头或只支持非流式返回的渠道，需要另做适配。先把 <code>PI_CACHE</code> 和 <code>PI_TIER</code> 留在 <code>provider</code> 和 <code>default</code>。</p>
+<p><strong>已经在用内置渠道</strong>，沿用预设就好。<code>PI_PROVIDER</code> 填 <code>openai</code>、<code>anthropic</code> 或 <code>openrouter</code>，分别对应 <code>OPENAI_API_KEY</code>、<code>ANTHROPIC_API_KEY</code> 或 <code>OPENROUTER_API_KEY</code>。<code>PI_MODEL</code> 从 <code>npm run pi -- models 渠道名</code> 的目录里挑。通用入口则直接填服务商给的 ID。</p>
+<h3 id="让它接上前六条消息">让它接上前六条消息</h3>
+<pre class="sh"><code>npm run pi -- import examples/letters.json
+npm run pi -- preview</code></pre>
+<p>看到 <code>messages</code> 为 6，预览里先提灯塔、后来改成旧邮筒，就可以发出第一条真实请求了。</p>
+<pre class="sh"><code>npm run pi -- ask &quot;你欠我的那句话想好了吗？写在哪儿？&quot;</code></pre>
+<p>它应该接着写明信片背面的寄语。字句随它发挥，记得给右下角的邮票留位置就好。成功后会话里有 8 条消息。如果你再次运行 <code>import</code>，模板会提醒同名会话已经存在。继续聊直接用 <code>ask</code>。</p>
+<h2 id="ch04"><span>04</span>把熟悉的 TA 搬过来</h2>
+<p>先留在 <code>postcard</code>，做一次你看得见、也能撤销的压缩。这样轮到自己的记录时，你会知道该检查哪里。</p>
+<h3 id="先试着让它记错一件事">先试着让它记错一件事</h3>
+<pre class="sh"><code>npm run pi -- draft postcard-draft.json 4</code></pre>
+<p>用纯文本编辑器打开 <code>postcard-draft.json</code>。数字 4 指<strong>前四条消息</strong>，也就是两问两答。<code>through</code> 记录分界，<code>hash</code> 用来核对原文。只改 <code>text</code> 的值，第一次故意写短一点。</p>
+<pre class="json"><code>&quot;text&quot;: &quot;用户想给三年后的自己寄一张画着灯塔的明信片。&quot;</code></pre>
+<p>这一行是文件片段，保留原文件的其他字段和标点。保存后运行：</p>
+<pre class="sh"><code>npm run pi -- apply postcard-draft.json
+npm run pi -- preview</code></pre>
+<p>现在你能看见问题了。摘要里写着灯塔，改口的那句已经被划到分界线前面。后面的消息即使提到旧邮筒，模型收到的也是两种说法。原文匹配检查能发现你拿错了文件，却看不出你把故事写错了。</p>
+<p>再编辑同一份草稿，把 <code>text</code> 改成下面这句，重新执行上面两行。</p>
+<pre class="json"><code>&quot;text&quot;: &quot;用户要给三年后的自己寄明信片。灯塔已经拆掉，最后决定画海边的旧邮筒。助手答应写一句简短的背面寄语。&quot;</code></pre>
+<p>这就是<strong>接续点</strong>。写的时候想想下一轮最容易接错什么。谁先提的、后来为什么改、最终定了什么、谁还欠谁一件事。项目对话也一样，尤其要分清「讨论过」「已经做了」和「还没验收」。</p>
+<pre class="sh"><code>npm run pi -- status
+npm run pi -- restore 0
+npm run pi -- preview</code></pre>
+<p><code>restore 0</code> 会重新启用全部原文。要切回第二份摘要，先在 <code>status</code> 的 <code>versions</code> 里确认编号，再执行 <code>npm run pi -- restore 2</code>。切换摘要不会删除后来发的消息。</p>
+<h3 id="再换成自己的记录">再换成自己的记录</h3>
+<p>把 <code>.env</code> 里的 <code>PI_CHAT</code> 改成另一个名字，例如 <code>home-test</code>。用英文字母、数字、短横线或下划线。整理一段旧对话，存成 UTF-8 编码的 <code>my-chat.json</code>。文件结构如下。</p>
+<pre class="json"><code>{
+  &quot;messages&quot;: [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;今天先把登录页做好。&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;登录页已经写好，手机上还没验收。&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;明天从哪里继续？&quot;}
+  ]
+}</code></pre>
+<p>一份文件放一个会话，按时间从旧到新排列。每条只保留 <code>role</code> 和纯文字 <code>content</code>。分支对话先选定一条路径，别把同一轮的多个重生成版本全塞进去。整站导出包、图片、语音和工具执行记录要另存。</p>
+<pre class="sh"><code>npm run pi -- import my-chat.json
+npm run pi -- preview</code></pre>
+<p>示例最后一条是还没得到回复的问题，用 <code>npm run pi -- reply</code> 直接续答。末尾已有回复，想说一句新话，就用 <code>ask</code>。两者都会调用模型。长记录先检查长度，必要时照前面的方法做接续点，别把几年的原文一口气发出去。</p>
+<h3 id="人格记忆工具分别放哪">人格、记忆、工具，分别放哪？</h3>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>原来有的东西</th>
+<th>搬家时怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>长期固定的称呼、说话习惯、工作约定</td>
+<td>放进纯文本 <code>data/persona.txt</code>，在 <code>.env</code> 写 <code>PI_PERSONA_FILE=data/persona.txt</code>，再用 <code>preview</code> 核对</td>
+</tr>
+<tr class="even">
+<td>这段对话的过去</td>
+<td>用接续点衔接，最近几轮保留原话</td>
+</tr>
+<tr class="odd">
+<td>单独的记忆库、项目文档</td>
+<td>留在原应用，每轮查到相关片段后和当前问题一起交给模型。模板不会自动搜索你的数据库</td>
+</tr>
+<tr class="even">
+<td>日历、搜索、读写文件等工具</td>
+<td>单独迁移连接、权限和执行逻辑。文字模板不会执行工具，旧记录里一句「已添加日程」也不会真的创建日程</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后挑一个只有旧对话才答得出来的问题，再挑一个你后来改过主意的问题。两道都能答对，比单问「还记得我吗」更好验收。</p>
+<h2 id="ch05"><span>05</span>接进自己的聊天应用</h2>
+<p>没有自己的应用，这章可以跳过。已经有应用，先找出它收到一条新消息后，在哪里把内容发给模型。我们从这里换，聊天界面和数据库都可以留着。</p>
+<h3 id="先选谁管历史">先选谁管历史</h3>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>现在的做法</th>
+<th>用哪个函数</th>
+<th>你要保存什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原应用每轮都会组装完整输入</td>
+<td><code>generate</code></td>
+<td>继续保存原应用的消息和摘要</td>
+</tr>
+<tr class="even">
+<td>想让模板管理接续点和压缩版本</td>
+<td><code>advance</code></td>
+<td>为每个会话单独保存它返回的完整 <code>state</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>第一次先在模板目录执行 <code>node examples/backend-demo.js</code>。这条用模拟回复，先检查模板自带的示例。下面的调用换成了真实模型。</p>
+<h3 id="已有后端最短的接法">已有后端，最短的接法</h3>
+<p>在 <code>backend.js</code> 旁新建 <code>try.mjs</code>。如果刚才设置过人格文件，省略 <code>system</code> 就会沿用它。</p>
+<pre class="js"><code>import { createBackend } from &#39;./backend.js&#39;
+
+const ai = createBackend()
+const result = await ai.generate({
+  checkpoint: &#39;用户决定画旧邮筒，助手答应写明信片背面的寄语。&#39;,
+  messages: [
+    { role: &#39;user&#39;, content: &#39;那就把右下角留给邮票。&#39; },
+    { role: &#39;assistant&#39;, content: &#39;好，右下角留白。&#39; },
+    { role: &#39;user&#39;, content: &#39;你欠我的那句话想好了吗？&#39; }
+  ]
+})
+console.log(result.text)
+console.log(result.route, result.usage)</code></pre>
+<pre class="sh"><code>node --env-file=.env try.mjs</code></pre>
+<p>接到真实应用时，用数据库里的接续点、分界线之后的原文、本轮问题替换示例。<strong>本轮问题只出现一次。</strong> 如果前端已经先把新消息写入数据库，后端再读出来时就不用追加第二次。<code>generate</code> 不会替你写库，也不触发自动压缩。</p>
+<h3 id="想交给模板管理会话">想交给模板管理会话</h3>
+<p>沿用上面的 <code>ai</code>，把下面代码放在同一个模块中。<code>load</code> 和 <code>save</code> 由你接到自己的数据库。</p>
+<pre class="js"><code>async function answer(chatId, question, load, save) {
+  const previous = await load(chatId)
+  const result = await ai.advance({
+    state: previous ?? undefined,
+    question
+  })
+  await save(chatId, result.state)
+  return result.text
+}</code></pre>
+<p>新会话首次调用没有 <code>state</code>。以后每轮读取上次成功保存的状态。已有旧记录时，可用 <code>backend.js</code> 导出的 <code>readSource(jsonText)</code> 先把第 04 章的 JSON 转成初始状态。同一会话的两条消息如果同时进来，按顺序处理，避免后一份状态覆盖前一份。</p>
+<p>Python 后端可以先跑 <code>python3 examples/call.py</code> 看离线结果，再参考里面的 <code>ask</code> 函数。它通过标准输入把一份 JSON 交给 <code>bridge.js</code>，从标准输出取回结果，不用另开一个 HTTP 服务。</p>
+<p>接完以后用两个测试窗口验收。A 聊明信片，B 聊登录页。重启应用，再分别问「下一步做什么？」如果 B 开始写寄语，先查会话 ID 和历史查询条件。</p>
+<h2 id="ch06"><span>06</span>这条消息走了哪条路，扣了谁的钱？</h2>
+<p>最容易看走眼的时候，是同一个模型名同时出现在两个渠道里。别问模型「你是从哪来的」，用一次能对得上时间的请求来查。</p>
+<ol type="1">
+<li><strong>发之前</strong>，记下渠道、模型、时间和对应平台的用量。测试时先关自动压缩，<code>PI_AUTO_AT=0</code>。</li>
+<li><strong>只发一次</strong>，例如 <code>npm run pi -- ask "给旧邮筒起个四字标题"</code>。终端看 <code>chatUsage</code> 和 <code>summaries</code>，后端看 <code>result.route</code>、<code>result.usage</code>。路由说明应用选了哪条路。</li>
+<li><strong>发完以后</strong>，去账号用量页、API 项目账单或中转活动记录，对照时间、模型和请求 ID（如果有）。账单可能延迟，先等记录出现。中转最终分给哪家上游，要看它提供的记录。</li>
+</ol>
+<p>一份简化的回执可能长这样。</p>
+<pre class="json"><code>{&quot;input&quot;: 10000, &quot;read&quot;: 8000, &quot;write&quot;: 0, &quot;output&quot;: 300}</code></pre>
+<p>这次一共输入 10,000 个 token，其中 8,000 个从缓存读取，读取占比 80%。输出是另外的 300 个。<strong>别把 8,000 再加一遍，也别把 80% 当成省了 80% 的钱。</strong> 缓存读写和普通输入可能各有价格。没有实报的字段，先当未知处理。</p>
+<p>如果 <code>summaries</code> 里还有两项，就另看这两次摘要调用。可能这句话走 API，前面两次整理历史却走订阅。服务商没有提供单次明细时，只能确认到现有记录支持的程度。</p>
+<h2 id="ch07"><span>07</span>搬家后的装修</h2>
+<h3 id="我想看看这次到底发了什么">我想看看，这次到底发了什么</h3>
+<p>在模板里运行 <code>npm run pi -- preview</code>，能看到下一轮准备使用的固定指令、接续点和原文。它不包含你还没输入的新问题，也看不到服务商在另一端追加的内容。</p>
+<p>我们自己做的面板把输入拆成六块。你可以用配套的 <a href="../context-panel/context-panel.html"><code>context-panel.html</code></a> 打开示例，点开「对话原文」，再切换请求看一看。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>固定指令</th>
+<th>接续摘要</th>
+<th>对话原文</th>
+<th>动态资料</th>
+<th>工具定义</th>
+<th>附件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3,850</td>
+<td>2,250</td>
+<td>22,300</td>
+<td>1,650</td>
+<td>3,150</td>
+<td>1,800</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是演示数据，六项合计约 35,000，示例上游实报是 35,180。分项按本地规则估算，适合找出哪一块突然变长。总量和缓存看上游回执。纯文字模板没有附带工具和图片，别为了凑六项把同一段原文算两次。</p>
+<h3 id="长聊到什么程度才压缩">长聊到什么程度才压缩？</h3>
+<p>我们踩过一次坑。上一轮实报还不到 10 万，下一轮却被本地估算提前送去压缩。摘要模型读了五万多 token，只回了 178 个。校验挡住了这份摘要，聊天也跟着卡住了。</p>
+<p>所以这版模板把两个问题分开。<strong>要不要压缩，看上一次有依据的实报。要分几段送去写摘要，看材料的大小。</strong></p>
+<ul>
+<li><code>PI_AUTO_AT=0</code> 默认关闭。改成正整数后，上一轮实报输入达到阈值，下一次发消息前才有机会触发。切换渠道、模型、人格或接续点后，旧读数可能失效。</li>
+<li><code>PI_KEEP_TURNS=8</code> 默认保留最近八个完整回合的原文。更早的完整回合才参与压缩。</li>
+<li><code>PI_SEGMENT_BYTES=48000</code> 是每段新材料的字节预算，和 token 数不同。写第二段时会带上第一段生成的接续点，最后统一保存。</li>
+</ul>
+<p>阈值要为下一条消息和模型输出留空间。上轮实报无法预知你下一条会粘贴多大的文件。第一次导入本来就很长的会话，也没有上轮读数可参考。</p>
+<p>先用 <code>npm run pi -- plan</code> 看预计要发几次摘要请求。要实际生成才运行 <code>npm run pi -- compact</code>。只拿明信片做实验时，默认保留八轮会让计划显示 0 次，把测试会话的 <code>PI_KEEP_TURNS</code> 暂时设成 1 就容易看清了。</p>
+<h3 id="可以让别的模型写摘要吗">可以让别的模型写摘要吗？</h3>
+<p>可以。比如聊天用你已经配好的 API，摘要交给已登录的 Codex 账号入口。在 <code>.env</code> 加上这两项。</p>
+<pre class="dotenv"><code>PI_SUMMARY_PROVIDER=openai-codex
+PI_SUMMARY_MODEL=填该账号可用的完整模型ID</code></pre>
+<p>留空时默认沿用聊天渠道和模型。换了摘要服务商，旧原文和上一份接续点也会发到那边。改完先用一小段副本，检查改口、承诺、时间顺序是否保留。想调整摘要提示词，去看 <code>src/continuity.js</code> 的 <code>checkpointPrompt</code>。</p>
+<h3 id="缓存又断了先从哪查">缓存又断了，先从哪查？</h3>
+<p>拿一条命中的请求和紧接着的一条未命中的请求，从头往后比。先看模型和渠道有没有换，再看固定指令、工具顺序、时间戳、摘要和最近历史。最后把请求头的字段名和服务商文档逐字对一遍。</p>
+<p>尤其是那个下划线。</p>
+<p>前缀相同也可能遇到缓存过期、路由变化或服务端策略调整。通用 API 先沿用平台默认值。只有确认平台支持专用参数后，再单独测试缓存时长或 Flex。一次只改一项，保留前后两次回执。</p>
+<h2 id="ch08"><span>08</span>踩坑与急救手册</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>遇到什么</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>找不到 <code>package.json</code> 或 <code>cli.js</code></td>
+<td>看当前目录，进到能同时看到这两个文件的文件夹再运行</td>
+</tr>
+<tr class="even">
+<td>改了 <code>.env</code> 还是用原渠道</td>
+<td>检查终端里是否已有同名环境变量。模板优先读取已有变量，常驻后端改完要重启</td>
+</tr>
+<tr class="odd">
+<td>模型目录有名字，发不出去</td>
+<td>本地目录不等于账号权限。核对账号、地区、模型 ID 和接口类型</td>
+</tr>
+<tr class="even">
+<td>中转返回 404</td>
+<td>看最终请求路径有没有多一层 <code>/v1</code> 或重复 <code>/chat/completions</code></td>
+</tr>
+<tr class="odd">
+<td>401 或 403</td>
+<td>确认 Key 和地址来自同一平台，检查账号权限和授权是否过期</td>
+</tr>
+<tr class="even">
+<td>429 或额度不足</td>
+<td>查对应渠道的限速和用量，先别连点重试</td>
+</tr>
+<tr class="odd">
+<td>对方突然不记得了</td>
+<td>用 <code>preview</code> 检查分界、摘要和最近原文，再查应用实际发出的请求</td>
+</tr>
+<tr class="even">
+<td>摘要过短、生成失败</td>
+<td>先查 <code>status</code> 确认当前版本，再看 <code>plan</code>。已发出的摘要调用仍可能计费。可改用手写草稿</td>
+</tr>
+<tr class="odd">
+<td>提示会话已存在</td>
+<td>继续聊用 <code>ask</code>，重新试搬换一个 <code>PI_CHAT</code></td>
+</tr>
+<tr class="even">
+<td>预览里有资料，模型却答错</td>
+<td>在副本里缩短无关上下文，保留关键原话再测。发给模型不等于模型一定采用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="退回去分三种情况">退回去，分三种情况</h3>
+<p><strong>只想撤销摘要</strong>，用 <code>npm run pi -- status</code> 找版本，再用 <code>npm run pi -- restore 0</code> 回到原文，或把 0 换成上一次满意的版本。</p>
+<p><strong>想带走记录</strong>，运行 <code>npm run pi -- export postcard-backup.json</code>，文件名用一个没用过的名字。它导出完整原文和当前接续点。要保留所有摘要版本，另存 <code>data/会话名/state.json</code>，人格和外部记忆也单独备份。</p>
+<p><strong>整个应用想切回去</strong>，恢复原来的调用配置和数据副本。先核对试用期间产生的新消息，别让旧备份把它们盖掉。最后再用一个新会话导入导出的 JSON，确认自己真的能把记录读回来。</p>
+<h3 id="写在最后">写在最后</h3>
+<p>当初为了找一个下划线，我在终端前看了很久的异世界鸟语。</p>
+<p>现在如果那张明信片又被画成了灯塔，我会先点开这轮上下文，看看「灯塔已经拆了」那句话还在不在。</p>
+<p>这大概就是我折腾这一圈，最想握在自己手里的东西。</p>
+<hr />
+<h3 id="查阅与版本">查阅与版本</h3>
+<ul>
+<li><a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi 官方仓库与安装</a> · <a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/cli.md">终端参数</a> · <a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md">账号与套餐</a> · <a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md">兼容接口配置</a></li>
+<li><a href="https://code.claude.com/docs/en/headless">Claude Code 自动化</a> · <a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic 认证说明</a> · <a href="https://developers.openai.com/codex/app-server">Codex App Server</a> · <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex 套餐说明</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Google Gemini API</a> · <a href="https://openrouter.ai/docs/faq">OpenRouter 计费说明</a></li>
+</ul>
+<p>示例只覆盖文本对话。官方 Pi 版本、套餐和渠道会更新，使用时请核对对应文档。</p>
+</article></main>
+<script>
+const sections=[...document.querySelectorAll('h2')],links=[...document.querySelectorAll('nav a')]
+function update(){let n=Math.max(0,sections.filter(h=>h.getBoundingClientRect().top<100).length-1);links.forEach((l,i)=>l.classList.toggle('active',i===n));document.querySelector('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+addEventListener('scroll',update);update()
+document.querySelectorAll('pre').forEach(p=>{const box=document.createElement('div'),b=document.createElement('button');box.className='code';p.before(box);box.append(p,b);b.textContent='复制';b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='已选中，请手动复制'}setTimeout(()=>b.textContent='复制',1800)}})
+</script></html>

@@ -1,0 +1,4 @@
+[
+ {"input_tokens":29784,"cached_input_tokens":0,"output_tokens":635,"sections":{"fixed":3850,"summary":2250,"tools":3150,"dynamic":1450,"attachments":0,"history":18900}},
+ {"input_tokens":35180,"cached_input_tokens":28672,"output_tokens":523,"sections":{"fixed":3850,"summary":2250,"tools":3150,"dynamic":1650,"attachments":1800,"history":22300}}
+]
