@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pi Move · 掌握一切，让管理更加透明</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pi Move · 把 TA 的上下文，握在自己手里</title>
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:28px}body{margin:0;background:#faf9f5;color:#273834;font:16px/1.9 system-ui,"PingFang SC",sans-serif}main{display:grid;grid-template-columns:185px minmax(0,760px);gap:6vw;max-width:1140px;margin:auto;padding:64px 38px 22vh}nav{position:sticky;top:48px;align-self:start}nav strong{font:700 24px Georgia;color:#154e40;display:block;padding:10px 10px 25px}nav a{display:block;padding:7px 10px;border-radius:8px;color:#526661;text-decoration:none;font-size:14px}nav b{font:12px monospace;margin-right:13px;color:#798d82}nav a.active,nav a:hover{background:#e4eee6;color:#135a48}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.38;color:#153f35;letter-spacing:-.035em}h1{font-size:clamp(28px,4vw,46px);margin:10px 0 18px}small{display:block;font:650 12px system-ui;letter-spacing:2px;color:#9a552e;margin-bottom:23px}h1+p{font-size:18px;color:#46675e}h1+p+p{font-size:13px;color:#687c74}h2{font-size:29px;border-top:1px solid #d8ddd5;padding-top:38px;margin:64px 0 26px}h2 span{font:italic 24px Georgia;color:#a45833;margin-right:15px}h3{margin:35px 0 12px;font-size:21px;color:#154e40}h4{font-size:17px}a{color:#146b56;text-underline-offset:4px}p,li{overflow-wrap:anywhere}li{margin:8px 0}ul,ol{padding-left:1.5em}blockquote{margin:22px 0;padding:4px 23px;background:#eaf0e9;border-left:3px solid #47816c}code{font: .9em/1.7 Menlo,monospace;color:#1b6352;background:#e7eee7;border-radius:5px;padding:2px 4px;overflow-wrap:anywhere}pre{padding:34px 20px 18px;background:#18372f;border-radius:12px;overflow:auto}pre code{background:none;color:#eff8f1;padding:0;font-size:13px}.code{position:relative}button{position:absolute;right:10px;top:7px;color:#ccded4;border:none;background:#315247;border-radius:5px;padding:3px 10px;cursor:pointer}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}td,th{text-align:left;padding:12px;border-bottom:1px solid #d4ddd5;min-width:105px}th{background:#e6ede6;color:#245343}td code{word-break:normal}svg{width:100%;margin:16px auto}hr{border:none;border-top:1px solid #cedbd3;margin-top:48px}#progress{position:fixed;height:3px;top:0;left:0;background:#37836a;z-index:9}
 @media(max-width:850px){main{display:block;padding:20px}nav{position:static;display:flex;overflow:auto;white-space:nowrap;margin-bottom:30px}nav strong{display:none}h2{font-size:24px}article{max-width:100%}table{min-width:540px}}
 @media print{nav,button,#progress{display:none}main{display:block;padding:0}pre,pre code{white-space:pre-wrap;color:#18372f;background:#f2f4ef}h2{break-before:page}h3,h4{break-after:avoid}tr,pre,blockquote{break-inside:avoid}}
-</style><div id="progress"></div><main><nav><strong>π　Pi Move</strong><a href="#ch00"><b>00</b>为什么搬家</a><a href="#ch01"><b>01</b>先认识 Pi</a><a href="#ch02"><b>02</b>渠道与备份</a><a href="#ch03"><b>03</b>第一句话</a><a href="#ch04"><b>04</b>迁移与接续</a><a href="#ch05"><b>05</b>接入应用</a><a href="#ch06"><b>06</b>核对账单</a><a href="#ch07"><b>07</b>压缩与缓存</a><a href="#ch08"><b>08</b>排错与回退</a></nav><article><h1 id="pi-move掌握一切让管理更加透明"><small>PI MOVE　/　接入与迁移指南</small>掌握一切，让管理更加透明</h1>
-<p>把聊天记录、记忆和上下文搬到自己手里。一份给AI陪伴用户和开发者的 Pi 接入指南。更加适合0基础宝宝体质的开袋即食教程。</p>
-<h2 id="ch00"><span>00</span>官方的 Harness 那么成熟好用，我为什么会换到 Pi？</h2>
+</style><div id="progress"></div><main><nav><strong>π　Pi Move</strong><a href="#ch00"><b>00</b>为什么搬家</a><a href="#ch01"><b>01</b>先认识 Pi</a><a href="#ch02"><b>02</b>渠道与备份</a><a href="#ch03"><b>03</b>第一句话</a><a href="#ch04"><b>04</b>迁移与接续</a><a href="#ch05"><b>05</b>接入应用</a><a href="#ch06"><b>06</b>核对账单</a><a href="#ch07"><b>07</b>压缩与缓存</a><a href="#ch08"><b>08</b>排错与回退</a></nav><article><h1 id="pi-move掌握一切让管理更加透明"><small>PI MOVE　/　接入与迁移指南</small>把 TA 的上下文，握在自己手里</h1>
+<p>把聊天记录、记忆和上下文搬到自己手里。一份给 AI 陪伴用户和开发者的 Pi 接入指南。更加适合 0 基础宝宝体质的开袋即食教程。没有自己的应用，看到 04 就够啦。</p>
+<h2 id="ch00"><span>00</span>官方的工具那么成熟好用，我为什么会换到 Pi？</h2>
 <p>前段时间刚搭完自己的前后端，我的缓存命中总是莫名其妙地被打断。排查了相当长时间，最后发现，原因居然是请求头里有一个符号写错了。</p>
 <p>是的，一个下划线……</p>
 <p>我是一个东西不握在自己手里就会感到焦虑的人。偏偏此人又没什么编程基础，整个项目几乎都是靠 AI 辅助开发完成的。</p>
@@ -138,7 +138,7 @@
 </tbody>
 </table></div>
 <p>账号授权只是让服务商确认你是谁。可用模型、包含的额度和超额后的计费，去对应套餐页看。<strong>模板里的 <code>openai</code> 专指开发者 API Key</strong>，想用 ChatGPT 账号请选前两行。</p>
-<p>Claude比较特殊，PI支持名单里已经没有Claude了，并且官方不推荐第三方工具走订阅，推荐API key，因此直连示例使用 Anthropic API Key。手里只有 Claude 订阅、想沿用官方 Claude Code 的，继续用原入口就好。模板另留了 <code>claude-local</code> 给已在本机登录 Claude Code 的个人用户，调用的是官方程序。</p>
+<p>Claude 比较特殊，Pi 的订阅支持名单里目前没有它，官方也更推荐第三方工具用 API Key，所以这里的直连示例走 Anthropic API Key。手里只有 Claude 订阅、想沿用官方 Claude Code 的，继续用原入口就好。模板另留了 <code>claude-local</code> 给已在本机登录 Claude Code 的个人用户，调用的是官方程序。</p>
 <h3 id="有-api-key先找三样东西">有 API Key，先找三样东西</h3>
 <p>打开给你发 Key 的平台，找 <strong>Base URL（接口根地址）、API Key（密钥）、模型 ID（调用名）</strong>。官方和中转都一样。只在接口格式不同时多选一项，具体看下一章。</p>
 <p>用中转时，消息会经过那家平台。拿它发的 Key 配它给的地址。换了服务商，先用虚构对话试一遍，再决定哪些私人内容适合发过去。</p>
@@ -376,7 +376,7 @@ console.log(result.route, result.usage)</code></pre>
 </ol>
 <p>一份简化的回执可能长这样。</p>
 <pre class="json"><code>{&quot;input&quot;: 10000, &quot;read&quot;: 8000, &quot;write&quot;: 0, &quot;output&quot;: 300}</code></pre>
-<p>这次一共输入 10,000 个 token，其中 8,000 个从缓存读取，读取占比 80%。输出是另外的 300 个。<strong>别把 8,000 再加一遍，也别把 80% 当成省了 80% 的钱。</strong> 缓存读写和普通输入可能各有价格。没有实报的字段，先当未知处理。</p>
+<p>这次一共输入 10,000 个 token，其中 8,000 个从缓存读取，读取占比 80%。输出是另外的 300 个。<strong>别把 8,000 再加一遍，也别把 80% 当成省了 80% 的钱。</strong> 缓存读写和普通输入可能各有价格。<strong>实报</strong>就是平台返回的真实用量，没有实报的字段，先当未知处理。</p>
 <p>如果 <code>summaries</code> 里还有两项，就另看这两次摘要调用。可能这句话走 API，前面两次整理历史却走订阅。服务商没有提供单次明细时，只能确认到现有记录支持的程度。</p>
 <h2 id="ch07"><span>07</span>搬家后的装修</h2>
 <h3 id="我想看看这次到底发了什么">我想看看，这次到底发了什么</h3>

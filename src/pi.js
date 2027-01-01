@@ -39,7 +39,7 @@ function customModel(modelId, env) {
   // Exact model limits and costs are provider-specific; do not use this descriptive
   // model object to estimate a bill or automatically compress history.
   return { id: modelId, name: modelId, api, provider: 'custom', baseUrl, input: ['text'],
-    reasoning: false, contextWindow: Math.max(128000, maxTokens), maxTokens,
+    reasoning: false, contextWindow: 0, maxTokens, // unknown: 0 stops the SDK from shrinking output to fit a guessed window
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     ...(api === 'openai-completions' && url.hostname !== 'api.openai.com' ?
       { compat: { supportsStore: false, supportsDeveloperRole: false, maxTokensField: 'max_tokens' } } : {}) }
@@ -114,7 +114,7 @@ export function channel({ provider, modelId, cache = 'provider', tier = 'default
   if (provider === 'custom') {
     check(filled(env.API_KEY), '缺少 API_KEY')
     // Never accept account OAuth tokens as a custom Anthropic API key.
-    check(!env.API_KEY.startsWith('sk-ant-oat'), '请填写开发者 API Key，而不是 Claude 账号授权')
+    check(!env.API_KEY.trim().startsWith('sk-ant-oat'), '请填写开发者 API Key，而不是 Claude 账号授权')
     const model = customModel(modelId, env)
     const fingerprint = createHash('sha256').update(JSON.stringify([model.api, model.baseUrl, model.id, model.maxTokens])).digest('hex').slice(0,24)
     return {
@@ -145,6 +145,8 @@ export function channel({ provider, modelId, cache = 'provider', tier = 'default
   check(model, '请从 models 命令列出的本地目录中选择模型 ID')
   const { key, target } = routes[provider]
   if (key) check(filled(env[key]), '缺少 ' + key)
+  // The SDK treats sk-ant-oat as a Claude Code login and sends that client's identity.
+  if (provider === 'anthropic') check(!env[key].trim().startsWith('sk-ant-oat'), '请填写开发者 API Key，而不是 Claude 账号授权')
   const runtime = target ? accountClient(target, env.PI_AUTH_DIR) : sdk
   check(['provider', 'explicit-12h'].includes(cache), 'PI_CACHE 无效')
   check(['default', 'flex'].includes(tier), 'PI_TIER 无效')

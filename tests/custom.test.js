@@ -64,3 +64,19 @@ test('custom endpoint identity changes with endpoint and format',()=>{
  assert.notEqual(one.id,two.id)
  assert.ok(!one.id.includes('example'))
 })
+test('long history keeps the configured output limit in every custom format',async()=>{
+ for(const [format,,,] of samples){
+  let body
+  const api=channel({provider:'custom',modelId:'my-model'},{...base,API_FORMAT:format},async(u,init)=>{
+   body=await new Request(u,init).json()
+   return new Response('{"error":{"message":"stop here"}}',{status:400,headers:{'Content-Type':'application/json'}})
+  })
+  await assert.rejects(api.send({...request,history:[{role:'user',content:'long '.repeat(140000)},request.history[1]]}))
+  assert.equal(body.max_tokens??body.max_output_tokens??body.generationConfig?.maxOutputTokens,4096,format)
+ }
+})
+test('a Claude account token is refused as an Anthropic API key',()=>{
+ const modelId=catalog('anthropic')[0].id
+ assert.throws(()=>channel({provider:'anthropic',modelId},{ANTHROPIC_API_KEY:'sk-ant-oat01-example'}),/API Key/)
+ assert.throws(()=>channel({provider:'custom',modelId},{...base,API_KEY:' sk-ant-oat01-example'}),/API Key/)
+})
